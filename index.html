@@ -1700,7 +1700,7 @@ function payload(){
 /* Where answers are saved. Inside Apps Script we use google.script.run;
    on the GitHub Pages copy we POST to the same web app (no Google cookies are sent,
    so phones signed into several Google accounts still work). */
-const ENDPOINT="https://script.google.com/macros/s/AKfycbyUL1CVQe169EPy14iEy1ktmBtQlhe81ogYRZ4mxWb33YpfbBlMgAfG0FEQvdGEqIl70Q/exec";
+const ENDPOINT="https:\/\/script.google.com/macros/s/AKfycbyUL1CVQe169EPy14iEy1ktmBtQlhe81ogYRZ4mxWb33YpfbBlMgAfG0FEQvdGEqIl70Q/exec";
 
 function submitToGoogle(data){
   if(typeof google!=="undefined" && google.script && google.script.run){
