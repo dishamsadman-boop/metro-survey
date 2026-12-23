@@ -457,7 +457,12 @@
     .chg-note{background:#FFF3B0;border:1px solid #E3C33A;border-radius:4px;padding:6px 9px;font-size:13px;font-weight:600;margin:0 0 8px}
     .sp-sub{display:block;font-size:11px;font-weight:500;opacity:.85;line-height:1.25;margin-top:2px}
     .veh-compare{margin:10px 0 0;font-size:14px;background:#F7F8FA;border:1px solid #E3E6EA;border-radius:4px;padding:8px 10px}
-      /* ===== v8: simpler Part 3 ===== */
+    .sp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .sp-alt-head{font-size:15.5px}
+    .sp-sub{font-size:12px}
+    .sp-attr{padding:8px 10px}
+    .sp-attr dt{font-size:13.5px;font-weight:600}
+    .sp-attr dd{font-size:17px}
     .how{margin:4px 0 12px;padding-left:20px}
     .how li{margin:5px 0}
     .ex-label{display:inline-block;font-size:12px;font-weight:600;color:#6B7280;border:1px dashed #C5CAD2;border-radius:4px;padding:2px 8px;margin:2px 0 8px}
@@ -727,7 +732,7 @@ const TRANSLATIONS = {
         "None":"Nothing, I would use it"
       },
       consent:{"Yes":"I agree"},
-      gender:{"Male":"Male","Female":"Female","Other":"Other","Prefer not to say":"Prefer not to say"},
+      gender:{"Male":"Male","Female":"Female","Prefer not to say":"Prefer not to say"},
       occupation:{
         "Student":"Student","Private-sector employee":"Private-sector employee",
         "Government employee":"Government employee","Business/self-employed":"Business/self-employed",
@@ -760,9 +765,9 @@ const TRANSLATIONS = {
       context:"Imagine a normal dry weekday. The shared vehicles are parked near your home, you pay with a phone app (bKash/Nagad), and you leave them at the Metro station. A helmet comes with the moped.",
       cheapTalk:"Please choose as if you really had to pay the cost shown.",
       howTitle:"How it works",
-      howSteps:["On the next page you will see 5 short situations.","Each one shows 4 ways to get from your home to the Metro. Tap the one you would really choose.","The gold card is how you travel today. The other 3 are shared vehicles: their time, cost and lane change in every situation."],
+      howSteps:["On the next page you will see 5 short situations.","Each one shows 4 ways to get from your home to the Metro. Tap the one you would really choose.","The gold card is how you travel today. The other 3 are shared vehicles: their time, cost and lane change in every situation.","For shared vehicles, 'Walk + wait' is the time to walk to a free one, or to wait if all are taken at a busy station."],
       exampleLabel:"Example (not a question)",
-      exampleNote:"Compare the time, cost and walking on each card, then tap the one you prefer. There is no right or wrong answer.",
+      exampleNote:"Compare the time, cost and walk + wait on each card, then tap the one you prefer. There is no right or wrong answer.",
       moreLanes:"What do the lane types mean?",
       laneTitle:"The 3 road types you will see",
       laneShort:{"Mixed traffic":"Shares the road with cars, buses and rickshaws.","Marked lane":"A painted lane only for cycles and e-mopeds. No barrier.","Protected lane":"A separate lane with a kerb or posts. Cars cannot enter."},
@@ -777,7 +782,7 @@ const TRANSLATIONS = {
         "Your current mode: the time, cost and waiting time you entered in Q6–Q8.",
         "Travel time of a shared mode = your distance (Q5) ÷ typical Dhaka speed (bicycle 10.6 km/h, e-bike 12.1 km/h, moped 15 km/h) + 1 minute to park. Each situation shows it a little faster or slower (±10%).",
         "Cost = unlock fee + per-minute fare (bicycle Tk 2 + Tk 1/min, e-bike Tk 2 + Tk 2/min, moped Tk 10 + Tk 3/min). Each situation shows it a little cheaper or dearer (±20%).",
-        "Walk to vehicle + unlock = time to reach the nearest available vehicle and unlock it: 1, 3 or 5 minutes (about 50, 200 or 350 m of walking).",
+        "Walk + wait (shared vehicles) = time to get a vehicle: walking to a free one or waiting for one at a busy station, then unlocking it: 1, 3 or 5 minutes.",
         "Route = the type of lane the shared bicycle, e-bike and moped would use on this trip.",
         "A marked lane makes the ride about 8% faster and a protected lane about 15% faster than mixed traffic. The fare is still based on the normal (mixed-traffic) time."
       ],
@@ -785,7 +790,7 @@ const TRANSLATIONS = {
       scenarioSame:"They look alike but are NOT the same: the time, cost, walk-to-vehicle time and lane of the shared options change every time.",
       changedNote:"New numbers. Yellow = changed from the last situation.",
       currentCard:"Your trip today",
-      travelRide:"Travel time",oneWayCost:"Cost",accessWait:"Walk to vehicle",currentWait:"Walk + wait",routeCondition:"Route",asToday:"As today",
+      travelRide:"Travel time",oneWayCost:"Cost",accessWait:"Walk + wait",currentWait:"Walk + wait",routeCondition:"Route",asToday:"As today",
       routeBanner:"Lane for shared vehicles",
       routeConditionFull:"Type of lane",
       backgroundSelect:"Select",
@@ -962,7 +967,7 @@ const TRANSLATIONS = {
         "None":"কিছুই না, আমি ব্যবহার করব"
       },
       consent:{"Yes":"আমি সম্মত"},
-      gender:{"Male":"পুরুষ","Female":"নারী","Other":"অন্যান্য","Prefer not to say":"বলতে অনিচ্ছুক"},
+      gender:{"Male":"পুরুষ","Female":"নারী","Prefer not to say":"বলতে অনিচ্ছুক"},
       occupation:{
         "Student":"শিক্ষার্থী","Private-sector employee":"বেসরকারি খাতের কর্মচারী",
         "Government employee":"সরকারি কর্মচারী","Business/self-employed":"ব্যবসা/স্বনিয়োজিত",
@@ -995,9 +1000,9 @@ const TRANSLATIONS = {
       context:"ধরুন শুকনো আবহাওয়ার একটি সাধারণ কর্মদিবস। শেয়ার্ড যানবাহন আপনার বাসার কাছে থাকবে, ফোনের অ্যাপে (বিকাশ/নগদ) ভাড়া দেবেন, আর মেট্রো স্টেশনে রেখে দেবেন। মোপেডের সঙ্গে হেলমেট থাকবে।",
       cheapTalk:"দেখানো খরচ সত্যিই দিতে হবে ধরে নিয়ে বেছে নিন।",
       howTitle:"কীভাবে উত্তর দেবেন",
-      howSteps:["পরের পাতায় আপনি ৫টি ছোট পরিস্থিতি দেখবেন।","প্রতিটিতে বাসা থেকে মেট্রো যাওয়ার ৪টি উপায় আছে। আপনি সত্যিই যেটি বেছে নিতেন, সেটিতে ট্যাপ করুন।","সোনালি কার্ডটি আজ আপনি যেভাবে যান। বাকি ৩টি শেয়ার্ড যানবাহন: প্রতিটি পরিস্থিতিতে এদের সময়, খরচ ও লেন বদলায়।"],
+      howSteps:["পরের পাতায় আপনি ৫টি ছোট পরিস্থিতি দেখবেন।","প্রতিটিতে বাসা থেকে মেট্রো যাওয়ার ৪টি উপায় আছে। আপনি সত্যিই যেটি বেছে নিতেন, সেটিতে ট্যাপ করুন।","সোনালি কার্ডটি আজ আপনি যেভাবে যান। বাকি ৩টি শেয়ার্ড যানবাহন: প্রতিটি পরিস্থিতিতে এদের সময়, খরচ ও লেন বদলায়।","শেয়ার্ড যানবাহনের ‘হাঁটা + অপেক্ষা’ মানে খালি গাড়ি পর্যন্ত হাঁটার সময়, অথবা ব্যস্ত স্টেশনে সব গাড়ি ব্যবহৃত থাকলে অপেক্ষার সময়।"],
       exampleLabel:"উদাহরণ (প্রশ্ন নয়)",
-      exampleNote:"প্রতিটি কার্ডের সময়, খরচ ও হাঁটা তুলনা করুন, তারপর আপনার পছন্দেরটিতে ট্যাপ করুন। কোনো উত্তর ভুল নয়।",
+      exampleNote:"প্রতিটি কার্ডের সময়, খরচ ও হাঁটা + অপেক্ষা তুলনা করুন, তারপর আপনার পছন্দেরটিতে ট্যাপ করুন। কোনো উত্তর ভুল নয়।",
       moreLanes:"লেনের ধরনগুলো কী?",
       laneTitle:"যে ৩ ধরনের রাস্তা দেখবেন",
       laneShort:{"Mixed traffic":"গাড়ি, বাস ও রিকশার সঙ্গে একই রাস্তায় চলবে।","Marked lane":"শুধু সাইকেল ও ই-মোপেডের জন্য রং দিয়ে আঁকা লেন। কোনো বাধা নেই।","Protected lane":"কার্ব বা খুঁটি দিয়ে আলাদা করা লেন। গাড়ি ঢুকতে পারে না।"},
@@ -1012,7 +1017,7 @@ const TRANSLATIONS = {
         "আপনার বর্তমান মাধ্যম: Q6–Q8-এ আপনার দেওয়া সময়, খরচ ও অপেক্ষার সময়।",
         "শেয়ার্ড যানবাহনের ভ্রমণ সময় = আপনার দূরত্ব (Q5) ÷ ঢাকায় সাধারণ গতি (বাইসাইকেল ১০.৬ কিমি/ঘণ্টা, ই-বাইক ১২.১, মোপেড ১৫) + পার্কিংয়ের জন্য ১ মিনিট। প্রতিটি পরিস্থিতিতে এটি সামান্য কম-বেশি (±১০%) দেখানো হয়।",
         "খরচ = আনলক ফি + প্রতি মিনিটের ভাড়া (বাইসাইকেল ২ টাকা + ১ টাকা/মিনিট, ই-বাইক ২ টাকা + ২ টাকা/মিনিট, মোপেড ১০ টাকা + ৩ টাকা/মিনিট)। প্রতিটি পরিস্থিতিতে এটি সামান্য কম-বেশি (±২০%) দেখানো হয়।",
-        "হেঁটে যানবাহন পর্যন্ত + আনলক = সবচেয়ে কাছের খালি যানবাহনে পৌঁছে আনলক করতে সময়: ১, ৩ বা ৫ মিনিট (প্রায় ৫০, ২০০ বা ৩৫০ মিটার হাঁটা)।",
+        "হাঁটা + অপেক্ষা (শেয়ার্ড যানবাহন) = গাড়ি পেতে সময়: খালি গাড়ি পর্যন্ত হাঁটা, বা ব্যস্ত স্টেশনে গাড়ির জন্য অপেক্ষা, তারপর আনলক: ১, ৩ বা ৫ মিনিট।",
         "রুট = এই ভ্রমণে শেয়ার্ড বাইসাইকেল, ই-বাইক ও মোপেড কোন ধরনের লেন ব্যবহার করবে।",
         "চিহ্নিত লেনে মিশ্র ট্রাফিকের চেয়ে প্রায় ৮% এবং সুরক্ষিত লেনে প্রায় ১৫% কম সময়ে পৌঁছানো যায়। ভাড়া তবুও স্বাভাবিক (মিশ্র ট্রাফিক) সময় ধরেই হিসাব করা হয়।"
       ],
@@ -1020,7 +1025,7 @@ const TRANSLATIONS = {
       scenarioSame:"দেখতে একই রকম মনে হলেও এগুলো এক নয়: প্রতিটি পরিস্থিতিতে শেয়ার্ড বিকল্পগুলোর সময়, খরচ, হেঁটে যানবাহন পর্যন্ত সময় ও লেন বদলে যায়।",
       changedNote:"নতুন সংখ্যা। হলুদ = আগের পরিস্থিতি থেকে বদলেছে।",
       currentCard:"আজ আপনার যাতায়াত",
-      travelRide:"ভ্রমণ সময়",oneWayCost:"খরচ",accessWait:"গাড়ি পর্যন্ত হাঁটা",currentWait:"হাঁটা + অপেক্ষা",routeCondition:"রুট",asToday:"বর্তমানের মতো",
+      travelRide:"ভ্রমণ সময়",oneWayCost:"খরচ",accessWait:"হাঁটা + অপেক্ষা",currentWait:"হাঁটা + অপেক্ষা",routeCondition:"রুট",asToday:"বর্তমানের মতো",
       routeBanner:"শেয়ার্ড যানবাহনের লেন",
       routeConditionFull:"লেনের ধরন",
       backgroundSelect:"নির্বাচন করুন",
