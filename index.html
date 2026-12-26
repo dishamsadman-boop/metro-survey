@@ -477,6 +477,15 @@
       .sp-attr dt{font-size:12.5px}
       .sp-attr dd{font-size:16px}
     }
+    /* ===== Tk 20 offer (only on links tagged src=reward...) ===== */
+    .reward-note{border:1px solid #C5CAD2;border-radius:4px;padding:10px 12px;margin:12px 0 0;font-size:14.5px;line-height:1.5;color:#1F2933}
+    .reward-note p{margin:0 0 6px;color:#1F2933;font-size:14.5px}
+    .reward-note p:last-child{margin-bottom:0}
+    .reward-claim{border-top:1px solid #ECEEF1;margin-top:16px;padding-top:14px}
+    .reward-claim h3{margin:0 0 6px;font-size:17px}
+    .reward-code{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+    .reward-code output{font-family:ui-monospace,Consolas,monospace;font-size:24px;font-weight:700;letter-spacing:.08em;border:1px solid #C5CAD2;border-radius:4px;padding:7px 12px}
+    .reward-msg{display:inline-flex;align-items:center;text-decoration:none}
   </style>
 </head>
 <body>
@@ -487,8 +496,9 @@
     <div class="gate-photos" id="gatePhotos"></div>
     <h1>Shared bicycle, e-bike and moped (e-scooty) survey</h1>
     <div class="gate-bn">শেয়ার্ড সাইকেল, ই-বাইক ও মোপেড (ই-স্কুটি) জরিপ</div>
-    <p>For people who use the Dhaka Metro. It takes about 10 minutes, and your answers are anonymous.</p>
-    <p>যাঁরা ঢাকা মেট্রো ব্যবহার করেন, তাঁদের জন্য। সময় লাগবে প্রায় ১০ মিনিট, উত্তর বেনামে থাকবে।</p>
+    <p id="gateEn">For people who use the Dhaka Metro. It takes about 10 minutes, and your answers are anonymous.</p>
+    <p id="gateBn">যাঁরা ঢাকা মেট্রো ব্যবহার করেন, তাঁদের জন্য। সময় লাগবে প্রায় ১০ মিনিট, উত্তর বেনামে থাকবে।</p>
+    <div id="gateReward" class="reward-note" hidden></div>
     <div class="gate-ask">Choose a language to start / শুরু করতে ভাষা বেছে নিন</div>
     <div class="gate-buttons">
       <button class="gate-btn" type="button" onclick="startSurvey('en')">English</button>
@@ -523,7 +533,8 @@
     <section id="successPanel" class="card success" hidden>
       <h2 id="successTitle"></h2>
       <p id="successText"></p>
-      <p><strong id="responseIdLabel"></strong> <span id="responseId"></span></p>
+      <p id="responseIdRow"><strong id="responseIdLabel"></strong> <span id="responseId"></span></p>
+      <div id="rewardClaim" class="reward-claim" hidden></div>
     </section>
   </main>
 
@@ -567,6 +578,85 @@ const EGRESS_MODES = ["Walking","Rickshaw","Battery rickshaw","CNG auto-rickshaw
 const ATTITUDES = ["SAF1","ATT1","SAF2","CHECK","ATT2","SAF3","ATT3"];
 let SOURCE="", INTERVIEWER="", T0=0;
 const ACCESS_VEHICLES = ["Bicycle","Motorcycle","Private car"];
+
+/* ===== Tk 20 offer =====
+   Shown only when the link has a tag that starts with "reward" (e.g. ?src=reward, ?src=reward-ad).
+   When the 50 are finished, change true to false on the next line and save. */
+const REWARD_OPEN = true;
+const REWARD_PAGE = "https://m.me/61598115802944";
+const REWARD_PAGE_FB = "https://www.facebook.com/profile.php?id=61598115802944";
+const isReward = () => /^reward/i.test(SOURCE);
+const REWARD_TEXT = {
+  en:{
+    gateIntro:"For people who use the Dhaka Metro. It takes about 10 minutes.",
+    gateOpen:"The first 50 people who complete the survey properly and send me the code shown at the end get Tk 20 by bKash. Send the code to the survey's Facebook Page.",
+    gateClosed:"The Tk 20 offer has ended. You can still fill in the survey, and it would help my thesis a lot.",
+    privacy:"The survey does not ask for your name or phone number. If you claim the Tk 20, I will see your Messenger name, your bKash number and your code, so your answers could be matched to you. I use these only to check your response and send the money, and then delete your number. Your answers are used only for this study. You can also take part without claiming.",
+    title:"Your Tk 20 code",
+    how:"Copy this code and send it to the survey's Page on Messenger. If you are one of the first 50 people to send a code from a properly completed survey, I will ask for your bKash number and send Tk 20.",
+    copy:"Copy code",copied:"Copied",
+    open:"Open Messenger",
+    alt:"If it does not open, message this Page:",
+    save:"Take a screenshot too. The code is shown only once.",
+    safe:"I will never ask for an OTP or your bKash PIN."
+  },
+  bn:{
+    gateIntro:"যাঁরা ঢাকা মেট্রো ব্যবহার করেন, তাঁদের জন্য। সময় লাগবে প্রায় ১০ মিনিট।",
+    gateOpen:"যে প্রথম ৫০ জন সার্ভেটা ঠিকভাবে পূরণ করে শেষের কোডটি সার্ভের ফেসবুক পেজে পাঠাবেন, তাঁরা বিকাশে ২০ টাকা পাবেন।",
+    gateClosed:"২০ টাকার অফার শেষ হয়ে গেছে। তবু সার্ভেটা পূরণ করলে আমার থিসিসের অনেক উপকার হবে।",
+    privacy:"সার্ভেতে আপনার নাম বা ফোন নম্বর চাওয়া হয় না। তবে ২০ টাকা নিতে চাইলে আপনার মেসেঞ্জারের নাম, বিকাশ নম্বর ও কোড আমি দেখতে পাব, তাই উত্তরগুলো আপনার সঙ্গে মেলানো সম্ভব। এগুলো শুধু উত্তর যাচাই ও টাকা পাঠানোর কাজে লাগবে, তারপর নম্বরটি মুছে ফেলব। আপনার উত্তর শুধু এই গবেষণায় ব্যবহার করা হবে। টাকা না নিয়েও সার্ভেতে অংশ নিতে পারেন।",
+    title:"আপনার ২০ টাকার কোড",
+    how:"কোডটি কপি করে মেসেঞ্জারে সার্ভের পেজে পাঠান। ঠিকভাবে পূরণ করা সার্ভের কোড পাঠানো প্রথম ৫০ জনের মধ্যে থাকলে আপনার বিকাশ নম্বর চাইব এবং ২০ টাকা পাঠাব।",
+    copy:"কোড কপি করুন",copied:"কপি হয়েছে",
+    open:"মেসেঞ্জার খুলুন",
+    alt:"না খুললে এই পেজে মেসেজ করুন:",
+    save:"একটি স্ক্রিনশটও রেখে দিন। কোডটি একবারই দেখানো হয়।",
+    safe:"কখনো ওটিপি বা বিকাশের পিন চাইব না।"
+  }
+};
+
+/* First page: say whether the offer is still open before anyone starts */
+function setupRewardGate(){
+  if(!isReward()) return;
+  const box=document.getElementById("gateReward");
+  const k=REWARD_OPEN?"gateOpen":"gateClosed";
+  box.innerHTML=`<p>${esc(REWARD_TEXT.bn[k])}</p><p>${esc(REWARD_TEXT.en[k])}</p>`;
+  box.hidden=false;
+  if(REWARD_OPEN){
+    document.getElementById("gateEn").textContent=REWARD_TEXT.en.gateIntro;
+    document.getElementById("gateBn").textContent=REWARD_TEXT.bn.gateIntro;
+  }
+}
+
+/* Finished page: the code is the first 8 characters of response_id in the Sheet */
+function showRewardClaim(id){
+  if(!isReward()||!REWARD_OPEN) return;
+  const R=REWARD_TEXT[LANG];
+  const code=/^R-/.test(id)?id:String(id).slice(0,8).toUpperCase();
+  const box=document.getElementById("rewardClaim");
+  box.innerHTML=`<h3>${esc(R.title)}</h3>
+    <p>${esc(R.how)}</p>
+    <div class="reward-code"><output id="rewardCode">${esc(code)}</output>
+      <button id="rewardCopy" class="btn secondary" type="button">${esc(R.copy)}</button></div>
+    <p><a class="btn primary reward-msg" href="${REWARD_PAGE}" target="_blank" rel="noopener">${esc(R.open)}</a></p>
+    <p>${esc(R.alt)} <a href="${REWARD_PAGE_FB}" target="_blank" rel="noopener">Metro Last Mile Thesis Survey</a></p>
+    <p>${esc(R.save)} ${esc(R.safe)}</p>`;
+  document.getElementById("responseIdRow").hidden=true;
+  box.hidden=false;
+  const btn=document.getElementById("rewardCopy");
+  btn.onclick=async()=>{
+    let ok=false;
+    try{ await navigator.clipboard.writeText(code); ok=true; }
+    catch(_){
+      const a=document.createElement("textarea");
+      a.value=code; a.style.position="fixed"; a.style.opacity="0";
+      document.body.appendChild(a); a.select();
+      try{ ok=document.execCommand("copy"); }catch(e){}
+      a.remove();
+    }
+    if(ok) btn.textContent=R.copied;
+  };
+}
 
 const TRANSLATIONS = {
   en: {
@@ -1241,7 +1331,7 @@ function renderSurvey(){
     <div class="def-box">
       <div><strong>${esc(T.meta.definitionLabel)}</strong><br>${esc(T.meta.definition)}</div>
     </div>
-    <div class="notice"><strong>${esc(T.meta.confidentialityLabel)}:</strong> ${esc(T.meta.confidentiality)}</div>`;
+    <div class="notice"><strong>${esc(T.meta.confidentialityLabel)}:</strong> ${esc(isReward()&&REWARD_OPEN ? REWARD_TEXT[LANG].privacy : T.meta.confidentiality)}</div>`;
 
   /* Section A */
   let html=`<section class="section active" data-section="0">${head("1",T.sections.A)}
@@ -1744,6 +1834,7 @@ form.addEventListener("submit",async e=>{
     document.getElementById("intro").hidden=true;
     document.getElementById("successPanel").hidden=false;
     document.getElementById("responseId").textContent=(result&&result.response_id)||data.response_id;
+    showRewardClaim((result&&result.response_id)||data.response_id);
     window.scrollTo(0,0);
   }catch(err){
     alert(t().meta.saveError);
@@ -1763,11 +1854,13 @@ window.addEventListener("DOMContentLoaded",()=>{
     google.script.url.getLocation(loc=>{
       const P=loc.parameter||{};
       SOURCE=String(P.src||"").slice(0,60); INTERVIEWER=String(P.int||"").slice(0,30);
+      setupRewardGate();
       go(P.lang||(loc.hash||"").replace("#",""));
     });
   }else{
     const P=new URLSearchParams(window.location.search);
     SOURCE=(P.get("src")||"").slice(0,60); INTERVIEWER=(P.get("int")||"").slice(0,30);
+    setupRewardGate();
     go(window.location.hash.replace("#",""));
   }
 });
